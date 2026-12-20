@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telegram-боты записи для салонов и студий — Fanis</title>
+<style>
+  :root {
+    --bg: #2b3648;
+    --bg-card: #37435a;
+    --bg-card-2: #3d4a63;
+    --text: #d7dfeb;
+    --text-bright: #f4f7fb;
+    --text-dim: #aab6c8;
+    --accent: #4da3ff;
+    --accent-solid: #3898ff;
+    --border: #4a5878;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(180deg, var(--bg) 0%, #32405a 100%);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 60px 0; }
+
+  h1 { color: var(--text-bright); font-size: 2.4em; line-height: 1.25; }
+  h1 .accent { color: var(--accent); }
+  h2 { color: var(--text-bright); font-size: 1.9em; margin-bottom: 30px; }
+  h2 .accent { color: var(--accent); }
+  h3 { color: var(--text-bright); font-size: 1.15em; margin-bottom: 10px; }
+
+  .lead { font-size: 1.15em; max-width: 640px; margin: 20px auto 0; color: var(--text); }
+
+  header { padding: 80px 0 60px; text-align: center; }
+  .top-line { font-size: 0.9em; color: var(--text-dim); letter-spacing: 1px; margin-bottom: 18px; }
+
+  .btn {
+    display: inline-block; margin-top: 28px; padding: 16px 36px;
+    background: var(--accent-solid); color: #ffffff; font-weight: bold;
+    font-size: 1.1em; border-radius: 12px; text-decoration: none;
+    transition: background .2s;
+  }
+  .btn:hover { background: #2b87f0; }
+  .btn-outline {
+    display: inline-block; margin-top: 14px; padding: 12px 28px;
+    border: 1.5px solid var(--border); color: var(--text-bright);
+    border-radius: 10px; text-decoration: none; font-weight: 600; transition: border .2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); }
+  .btn-note { margin-top: 12px; font-size: 0.9em; color: var(--text-dim); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 26px;
+  }
+  .card p { color: var(--text); margin-top: 8px; }
+
+  /* Демо-переписка */
+  .demo-wrap { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 50px; align-items: center; }
+  @media (max-width: 800px) { .demo-wrap { grid-template-columns: 1fr; } }
+  .phone {
+    background: #1f2733; border: 8px solid #45536f; border-radius: 30px;
+    padding: 0; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  }
+  .phone-header {
+    background: var(--accent-solid); color: #fff; padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .phone-avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 1.3em;
+  }
+  .phone-header .ph-name { font-weight: bold; }
+  .phone-header .ph-sub { font-size: 0.75em; opacity: .85; }
+  .chat { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; font-size: 0.92em; }
+  .msg.bot { background: #33415a; color: var(--text); border-bottom-left-radius: 4px; align-self: flex-start; }
+  .msg.user { background: var(--accent-solid); color: #fff; border-bottom-right-radius: 4px; align-self: flex-end; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-start; }
+  .chip { border: 1px solid var(--accent); color: var(--accent); padding: 6px 14px; border-radius: 20px; font-size: 0.9em; }
+  .notif {
+    background: #1d4634; border: 1px solid #2f7a52; color: #d3f2df;
+    padding: 10px 14px; border-radius: 14px; font-size: 0.88em; align-self: stretch;
+  }
+  .notif b { color: #7fe0a8; }
+
+  .checklist { list-style: none; margin-top: 16px; }
+  .checklist li { padding: 8px 0 8px 34px; position: relative; color: var(--text-bright); }
+  .checklist li::before { content: "✔"; position: absolute; left: 0; color: #7fe0a8; font-weight: bold; }
+
+  /* Услуги */
+  .service-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 24px 26px; }
+  .service-card h3 { margin-bottom: 6px; }
+  .service-card p { color: var(--text); }
+
+  .hook { margin-top: 30px; text-align: center; font-size: 1.1em; color: var(--text-bright); }
+
+  /* Тарифы */
+  .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: stretch; }
+  .price-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; position: relative; display: flex; flex-direction: column; }
+  .price-card.hit { border: 2px solid var(--accent-solid); }
+  .hit-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--accent-solid); color: #fff; font-size: 0.8em; font-weight: bold;
+    padding: 4px 16px; border-radius: 20px;
+  }
+  .price { color: var(--accent); font-size: 2em; font-weight: bold; margin: 10px 0 16px; }
+  .price-card ul { list-style: none; flex: 1; }
+  .price-card li { padding: 7px 0 7px 24px; position: relative; color: var(--text); }
+  .price-card li::before { content: "—"; position: absolute; left: 0; color: var(--text-dim); }
+  .price-card .btn-outline { text-align: center; margin-top: 20px; border-color: var(--accent); color: var(--accent); }
+  .price-card.hit .btn-outline { background: var(--accent-solid); color: #fff; border: none; }
+
+  .steps { max-width: 720px; margin: 0 auto; }
+  .step { margin-bottom: 14px; color: var(--text); }
+  .step b { color: var(--text-bright); }
+
+  /* Контакты */
+  .contacts-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+  .contact-btn {
+    background: var(--bg-card-2); border: 1px solid var(--border); color: var(--text-bright);
+    padding: 14px 24px; border-radius: 12px; text-decoration: none; font-weight: 600; transition: border .2s;
+  }
+  .contact-btn:hover { border-color: var(--accent); }
+
+  footer { padding: 40px 0 30px; text-align: center; color: var(--text-dim); border-top: 1px solid var(--border); }
+  footer a { color: var(--accent); text-decoration: none; }
+  .sites-line { margin-top: 12px; font-size: 0.95em; color: var(--text); }
+</style>
+</head>
+<body>
+
+<header class="container">
+  <div class="top-line">Telegram-боты · Екатеринбург</div>
+  <h1>Пока администратор на обеде, <span class="accent">бот записывает ваших клиентов</span></h1>
+  <p class="lead">Делаю Telegram-ботов для салонов, студий и частных мастеров: клиент записывается сам — вам падает уведомление. Без переписок, пропущенных звонков и блокнотов.</p>
+  <a class="btn" href="https://t.me/fanis_ekb">Показать демо в Telegram</a>
+  <div class="btn-note">Демо за 15 минут · бесплатно и без обязательств</div>
+</header>
+
+<section class="container">
+  <h2 style="text-align:center">Знакомые ситуации?</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>📵 Клиент не дозвонился — ушёл</h3>
+      <p>По статистике салонов, без ответа теряется до 30% обращений. Бот отвечает мгновенно, в любое время суток.</p>
+    </div>
+    <div class="card">
+      <h3>💬 Весь день в переписке</h3>
+      <p>«А сколько стоит?», «А есть время завтра?», «А где вы находитесь?» — сотни однотипных сообщений, на которые бот ответит сам.</p>
+    </div>
+    <div class="card">
+      <h3>🗒 Записи в блокноте</h3>
+      <p>Окно в 14:00 забронировали двое, а напоминать о визите некому. Бот ведёт журнал записей и сам напоминает клиенту.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2 style="text-align:center">Как это выглядит для клиента</h2>
+  <div class="demo-wrap">
+    <div class="phone">
+      <div class="phone-header">
+        <div class="phone-avatar">💅</div>
+        <div>
+          <div class="ph-name">Студия «Малина» · бот</div>
+          <div class="ph-sub">bot</div>
+        </div>
+      </div>
+      <div class="chat">
+        <div class="msg bot">Здравствуйте! 👋 Записаться к нам можно прямо здесь. Выберите услугу:</div>
+        <div class="chips">
+          <span class="chip">Маникюр</span><span class="chip">Педикюр</span><span class="chip">Комплекс</span>
+        </div>
+        <div class="msg user">Маникюр</div>
+        <div class="msg bot">Свободное время на завтра: 11:00 · 13:30 · 16:00. Какое удобно?</div>
+        <div class="msg user">13:30</div>
+        <div class="msg bot">Готово! Вы записаны на завтра, 13:30 ✅ За час до визита напомню.</div>
+        <div class="notif"><b>💬 ВАМ НАПИСАЛО КЛИЕНТА</b><br>Новая запись: маникюр, завтра 13:30. Имя клиента в заявке.</div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:1.5em; text-align:left">Клиент — в 3 касания. Владелец — без участия.</h2>
+      <ul class="checklist">
+        <li>Запись работает 24/7 — ночью, в выходные, когда салон закрыт</li>
+        <li>Мгновенное уведомление о каждой новой заявке</li>
+        <li>Журнал клиентов: кто, когда и на что записан</li>
+        <li>Автонапоминание клиенту за час до визита — меньше неявок</li>
+        <li>Список услуг, цены и адрес — внутри бота</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2>Что делаю</h2>
+  <div class="cards">
+    <div class="service-card">
+      <h3>Telegram-боты</h3>
+      <p>Боты для бизнеса и личных задач: приём заказов, рассылки, планировщики, интеграции с API. На Python / aiogram.</p>
+    </div>
+    <div class="service-card">
+      <h3>Парсеры данных</h3>
+      <p>Сбор данных с сайтов и маркетплейсов, мониторинг цен и объявлений, обход пагинации, выгрузка в Excel/Google Sheets.</p>
+    </div>
+    <div class="service-card">
+      <h3>Автоматизация</h3>
+      <p>Скрипты, которые делают за вас скучное: обработка файлов, отчёты, уведомления, мониторинг источников.</p>
+    </div>
+    <div class="service-card">
+      <h3>Интеграции с ИИ</h3>
+      <p>Подключение ChatGPT и других моделей к ботам и сервисам: генерация текста, ответы клиентам, обработка контента.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2>Что ещё умею</h2>
+  <div class="cards">
+    <div class="service-card">
+      <h3>🥗 Планировщик меню на неделю</h3>
+      <p>Telegram-бот, который собирает меню на 7 дней, считает ингредиенты, бюджет и складывает список покупок по магазинам.</p>
+    </div>
+    <div class="service-card">
+      <h3>🔔 Системы слежения и уведомлений</h3>
+      <p>Скрипты, которые сами мониторят площадки, фильтруют поток сообщений и присылают важное в Telegram — без ручного просмотра.</p>
+    </div>
+  </div>
+  <p class="hook">Есть задача, которая съедает ваше время? Часто она решается ботом или скриптом — расскажите мне о ней.</p>
+</section>
+
+<section class="container">
+  <h2 style="text-align:center">Тарифы</h2>
+  <div class="pricing">
+    <div class="price-card">
+      <h3>Старт</h3>
+      <div class="price">5 000 ₽</div>
+      <ul>
+        <li>Бот-визитка: услуги, цены, адрес</li>
+        <li>Приём заявок с именем и телефоном</li>
+        <li>Уведомление о каждой заявке</li>
+      </ul>
+      <a class="btn-outline" href="https://t.me/fanis_ekb">Обсудить</a>
+    </div>
+    <div class="price-card hit">
+      <div class="hit-badge">хит</div>
+      <h3>Запись</h3>
+      <div class="price">7 000 ₽</div>
+      <ul>
+        <li>Всё из «Старт»</li>
+        <li>Запись на свободные слоты по вашему графику</li>
+        <li>Журнал клиентов в таблице</li>
+        <li>Напоминание клиенту перед визитом</li>
+      </ul>
+      <a class="btn-outline" href="https://t.me/fanis_ekb">Обсудить</a>
+    </div>
+    <div class="price-card">
+      <h3>С ИИ-консультантом</h3>
+      <div class="price">10 000 ₽</div>
+      <ul>
+        <li>Всё из «Запись»</li>
+        <li>Бот отвечает на вопросы клиентов сам — по вашему прайсу и правилам</li>
+        <li>Работает даже когда вы спите</li>
+      </ul>
+      <a class="btn-outline" href="https://t.me/fanis_ekb">Обсудить</a>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <h2>Как работаю</h2>
+  <div class="steps">
+    <p class="step"><b>Обсуждаем задачу</b> — уточняю детали, фиксируем, что должно получиться.</p>
+    <p class="step"><b>Оцениваю сроки и цену</b> — до начала работы, без сюрпризов в конце.</p>
+    <p class="step"><b>Делаю и показываю</b> — промежуточные версии, чтобы можно было скорректировать курс.</p>
+    <p class="step"><b>Правки входят в цену</b> — дорабатываю до результата, с которым вы довольны.</p>
+  </div>
+</section>
+
+<section class="container">
+  <h2>Контакты</h2>
+  <p>Пишите — отвечаю быстро, обсуждение бесплатное.</p>
+  <div class="contacts-btns">
+    <a class="contact-btn" href="https://t.me/fanis_ekb">✈️ Telegram: @fanis_ekb</a>
+    <a class="contact-btn" href="https://profi.ru/profile/ZakiyevFF">Профиль на Profi.ru</a>
+    <a class="contact-btn" href="https://kwork.ru/user/fanta_volk">Профиль на Kwork</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <h2 style="font-size:1.4em">Покажу демо на вашем телефоне за 15 минут</h2>
+    <p>Бесплатно и без обязательств. Приеду в удобное время или покажу прямо в Telegram.</p>
+    <div class="sites-line">Я на площадках: <a href="https://profi.ru/profile/ZakiyevFF">Profi.ru</a> · <a href="https://kwork.ru/user/fanta_volk">Kwork</a></div>
+    <p style="margin-top:16px; font-size:0.9em">Разработка и настройка Telegram-ботов · Екатеринбург и онлайн по всей России</p>
+  </div>
+</footer>
+
+</body>
+</html>
