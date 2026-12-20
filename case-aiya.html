@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кейс: голосовой ИИ-ассистент в Telegram — Fanis</title>
+<meta name="description" content="Кейс разработки персонального ИИ-ассистента Ая: голосовой ввод и озвучка, память о пользователе, поиск по документам, напоминания и бытовая автоматизация. Fanis, Екатеринбург.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Кейс: голосовой ИИ-ассистент в Telegram — Fanis">
+<meta property="og:description" content="Ассистент с голосом, памятью и поиском по личным документам. Напоминания, траты, привычки — всё в одном боте.">
+<meta property="og:url" content="https://fantavolk.github.io/bots-site/case-aiya.html">
+<meta property="og:locale" content="ru_RU">
+</head>
+<body>
+<main>
+<section class="case">
+<p class="tag">Кейс · Telegram-бот на Python</p>
+<h1>Ая — персональный ИИ-ассистент</h1>
+<p class="lead">Голосовой ассистент в Telegram: понимает речь, отвечает вслух, помнит важное о владельце и умеет искать по его личным документам. Не «чат с нейросетью», а бытовой помощник с полным набором функций.</p>
+
+<h2>Задача</h2>
+<p>Обычный чат-бот забывает всё после перезапуска и умеет только переписываться. Хотелось помощника, который живёт в Telegram постоянно: ведёт дела, помнит контекст, работает голосом и экономит время на рутине.</p>
+
+<h2>Что умеет Ая</h2>
+<ul>
+<li>Голос в обе стороны: понимает голосовые сообщения и умеет отвечать вслух — с тремя голосами под три режима общения.</li>
+<li>Живая память: сама помечает и сохраняет важные факты о владельце, чтобы учитывать их в дальнейших разговорах.</li>
+<li>Поиск по личным документам: индексирует папку с файлами и находит ответы на вопросы «что я писал про…».</li>
+<li>Напоминания с повторами: разовые и ежедневные («каждый день в 18»), с догоном пропущенных.</li>
+<li>Списки покупок, учёт трат с недельной статистикой, заметки.</li>
+<li>Трекер привычек, счётчик воды, дневник настроения со средним за неделю.</li>
+<li>Утренняя сводка одним сообщением: погода с советом «что надеть», план на день, траты, настроение.</li>
+<li>Курсы валют ЦБ и калькулятор с защитой от чужого кода.</li>
+<li>Интеграция с другим ботом: на вопрос «что на ужин?» отвечает по данным планировщика меню.</li>
+</ul>
+
+<h2>Как это устроено</h2>
+<p>Распознавание и синтез речи — через внешние API, мышление — через подключение нейросети по OpenAI-совместимому шлюзу. Всё остальное — свой код: база данных для фактов, напоминаний и статистики; фоновые потоки для сводок и напоминаний; поиск по документам с индексацией. Отдельные системы экономят ресурсы: простые команды отвечаются мгновенно, минуя модель, а чужие сообщения отсекаются ещё на входе.</p>
+
+<h2>Результат</h2>
+<p>Ассистент, которым пользуешься каждый день: от «напомни завтра в 9» до «что я писал про этот проект?». Проект показал работу с речью, памятью данных и интеграцией сервисов между собой — уровень выше обычного чат-бота.</p>
+
+<p class="cta-line">Нужен ассистент или бот под свою задачу? <a class="cta" href="https://t.me/fanis_ekb">Напишите мне в Telegram</a></p>
+<p class="back"><a href="index.html">← На главную</a> · <a href="case.html">Другой кейс: планировщик меню →</a></p>
+</section>
+</main>
+<style>
+  :root {
+    --bg: #2b3648;
+    --bg-card: #37435a;
+    --text: #d7dfeb;
+    --text-bright: #f4f7fb;
+    --text-dim: #aab6c8;
+    --accent: #4da3ff;
+    --border: #4a5878;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+  .tag { color: var(--accent); font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
+  h1 { color: var(--text-bright); font-size: 34px; line-height: 1.2; margin: 8px 0 16px; }
+  h2 { color: var(--text-bright); font-size: 22px; margin-top: 32px; }
+  .lead { font-size: 18px; color: var(--text-dim); }
+  ul { padding-left: 20px; }
+  li { margin: 8px 0; }
+  .cta-line {
+    margin-top: 32px; padding: 16px 20px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; color: var(--text-bright);
+  }
+  .cta { color: var(--accent); font-weight: bold; text-decoration: none; }
+  .back { margin-top: 24px; }
+  .back a { color: var(--text-dim); text-decoration: none; }
+</style>
+</body>
+</html>
